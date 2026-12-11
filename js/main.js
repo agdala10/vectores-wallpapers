@@ -1,14 +1,15 @@
 /* =========================================
-   VECTORES - JavaScript
-   Partículas, botones magnéticos, efecto 3D,
-   galería dinámica, tema y descargas
+   VECTORES — JavaScript
+   Rutas corregidas, animaciones de entrada,
+   botones magnéticos, efecto 3D tilt,
+   partículas mejoradas, parallax, descargas
    ========================================= */
 
 (() => {
   'use strict';
 
   // -------------------------------------------------
-  // Configuración y datos de wallpapers
+  // Configuración
   // -------------------------------------------------
   const IMAGES_DIR = 'assets/wallpapers';
 
@@ -16,17 +17,15 @@
     { file: 'catedral.jpg', title: 'Catedral Santa Ana', category: 'arquitectura', size: '232 KB' },
     { file: 'izalco.jpg', title: 'Volcán Izalco', category: 'naturaleza', size: '667 KB' },
     { file: 'loscobanos1.jpg', title: 'Los Cobanos', category: 'ciudad', size: '695 KB' },
-    { file: 'el-tazumal.jpg', title: 'El Tazumal', category: 'arqueología', size: '659 KB' },
+    { file: 'el tazumal.jpg', title: 'El Tazumal', category: 'arqueología', size: '659 KB' },
     { file: 'ilopango2.jpg', title: 'Lago Ilopango', category: 'naturaleza', size: '788 KB' },
-    { file: 'cuatespeque1.jpg', title: 'Cuatepeque', category: 'naturaleza', size: '232 KB' },
+    { file: 'Cuatepeque1.jpg', title: 'Cuatepeque', category: 'naturaleza', size: '232 KB' },
     { file: 'bosque de montecristo.jpg', title: 'Montecristo', category: 'naturaleza', size: '643 KB' },
     { file: 'eltunco.jpg', title: 'El Tunco', category: 'playa', size: '212 KB' },
     { file: 'la biblioteca.jpg', title: 'La Biblioteca', category: 'arquitectura', size: '876 KB' },
     { file: 'catedral de santa ana.jpg', title: 'Catedral Santa Ana Vista', category: 'arquitectura', size: '882 KB' },
     { file: 'catedral santa ana de noche.jpg', title: 'Catedral Noche', category: 'nocturno', size: '694 KB' },
-    { file: 'bosque de montecristo.jpg', title: 'Sendero Montecristo', category: 'naturaleza', size: '643 KB' },
     { file: 'el salvador del mundo.jpg', title: 'El Salvador del Mundo', category: 'ciudad', size: '340 KB' },
-    { file: 'el tazumal.jpg', title: 'Ruinas Tazumal', category: 'arqueología', size: '659 KB' },
     { file: 'ilopango3.jpg', title: 'Ilopango Atardecer', category: 'nocturno', size: '599 KB' },
     { file: 'ilopango4.jpg', title: 'Ilopango Vista', category: 'naturaleza', size: '643 KB' },
     { file: 'izalco2.jpg', title: 'Izalco Vista', category: 'naturaleza', size: '574 KB' },
@@ -46,7 +45,7 @@
   };
 
   // -------------------------------------------------
-  // Elementos del DOM
+  // Elementos DOM
   // -------------------------------------------------
   const $grid = document.getElementById('gallery-grid');
   const $filters = document.getElementById('gallery-filters');
@@ -62,11 +61,8 @@
   // -------------------------------------------------
   function initTheme() {
     const saved = localStorage.getItem('vectores-theme');
-    if (saved === 'light') {
-      $html.setAttribute('data-theme', 'light');
-    } else {
-      $html.removeAttribute('data-theme');
-    }
+    if (saved === 'light') $html.setAttribute('data-theme', 'light');
+    else $html.removeAttribute('data-theme');
     updateThemeIcons();
   }
 
@@ -100,8 +96,6 @@
       const open = $navLinks.classList.toggle('open');
       $mobileMenuBtn.setAttribute('aria-expanded', open);
     });
-
-    // Cerrar menú al hacer clic en un enlace
     $navLinks.querySelectorAll('.nav-link').forEach(link => {
       link.addEventListener('click', () => {
         $navLinks.classList.remove('open');
@@ -121,8 +115,8 @@
 
     filtered.forEach((wp, index) => {
       const card = document.createElement('article');
-      card.className = 'gallery-card';
-      card.style.animationDelay = `${index * 0.06}s`;
+      card.className = 'gallery-card reveal';
+      card.style.animationDelay = `${index * 0.05}s`;
       card.innerHTML = `
         <img src="${IMAGES_DIR}/${encodeURIComponent(wp.file)}" alt="${wp.title}" class="gallery-card__img" loading="lazy">
         <div class="gallery-card__overlay">
@@ -139,11 +133,12 @@
       $grid.appendChild(card);
     });
 
-    // Re-inicializar botones magnéticos de descarga dentro de la galería
     initMagneticButtons($grid.querySelectorAll('.magnetic-btn'));
   }
 
+  // -------------------------------------------------
   // Filtros
+  // -------------------------------------------------
   function initFilters() {
     $filters.addEventListener('click', (e) => {
       const btn = e.target.closest('.filter-btn');
@@ -160,7 +155,6 @@
   // -------------------------------------------------
   function initMagneticButtons(buttons = document.querySelectorAll('.magnetic-btn')) {
     buttons.forEach(btn => {
-      // Remover listeners previos si los hubiera (usamos una propiedad marca)
       if (btn._magneticInit) return;
       btn._magneticInit = true;
 
@@ -181,13 +175,14 @@
   }
 
   // -------------------------------------------------
-  // Efecto 3D tilt sobre tarjetas
+  // Efecto 3D tilt
   // -------------------------------------------------
   function initTiltCards() {
     const cards = document.querySelectorAll('.tilt-card, .gallery-card');
     cards.forEach(card => {
       const inner = card.querySelector('.tilt-inner') || card;
       const img = card.querySelector('.tilt-img, .gallery-card__img');
+      const glare = card.querySelector('.tilt-glare');
 
       const onMove = (e) => {
         const rect = card.getBoundingClientRect();
@@ -195,20 +190,18 @@
         const y = e.clientY - rect.top;
         const centerX = rect.width / 2;
         const centerY = rect.height / 2;
-        const rotateX = ((y - centerY) / centerY) * -6; // grados
-        const rotateY = ((x - centerX) / centerX) * 6;
+        const rotateX = ((y - centerY) / centerY) * -7;
+        const rotateY = ((x - centerX) / centerX) * 7;
 
-        if (inner) {
-          inner.style.transform = `rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
-        }
-        if (img) {
-          img.style.transform = `translateZ(-10px) scale(1.03)`;
-        }
+        if (inner) inner.style.transform = `rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
+        if (img) img.style.transform = `translateZ(-10px) scale(1.04)`;
+        if (glare) glare.style.opacity = 1;
       };
 
       const onLeave = () => {
         if (inner) inner.style.transform = '';
         if (img) img.style.transform = '';
+        if (glare) glare.style.opacity = 0;
       };
 
       card.addEventListener('mousemove', onMove);
@@ -228,7 +221,6 @@
       const file = btn.getAttribute('data-download');
       const url = `${IMAGES_DIR}/${file}`;
 
-      // Crear enlace de descarga temporal
       const a = document.createElement('a');
       a.href = url;
       a.download = file;
@@ -236,10 +228,8 @@
       a.click();
       document.body.removeChild(a);
 
-      // Mostrar toast
       showToast('Wallpaper descargado ✓');
 
-      // Efecto visual en el botón
       const original = btn.innerHTML;
       btn.innerHTML = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 5"/></svg>';
       btn.style.color = '#000';
@@ -257,7 +247,48 @@
   }
 
   // -------------------------------------------------
-  // Partículas de fondo (canvas)
+  // Animaciones de entrada al hacer scroll
+  // -------------------------------------------------
+  function initReveal() {
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('active');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+  }
+
+  // -------------------------------------------------
+  // Parallax suave en hero
+  // -------------------------------------------------
+  function initParallax() {
+    const hero = document.querySelector('.hero');
+    const cardWrap = document.querySelector('.hero-card-wrap');
+    const tilt = document.getElementById('hero-card');
+
+    if (!hero || !cardWrap || !tilt) return;
+
+    window.addEventListener('scroll', () => {
+      const scrolled = window.pageYOffset;
+      if (scrolled < window.innerHeight) {
+        const rate = scrolled * -0.35;
+        cardWrap.style.transform = `translateY(${rate}px)`;
+      }
+    });
+
+    window.addEventListener('mousemove', (e) => {
+      const x = (window.innerWidth - e.pageX * 2) / 100;
+      const y = (window.innerHeight - e.pageY * 2) / 100;
+      tilt.style.transform = `translateX(${x}px) translateY(${y}px)`;
+    });
+  }
+
+  // -------------------------------------------------
+  // Partículas mejoradas (canvas)
   // -------------------------------------------------
   function initParticles() {
     const canvas = document.getElementById('particles');
@@ -265,7 +296,7 @@
     const ctx = canvas.getContext('2d');
     let width, height;
     let particles = [];
-    const particleCount = 60;
+    const particleCount = 70;
 
     function resize() {
       width = canvas.width = window.innerWidth;
@@ -274,20 +305,21 @@
     window.addEventListener('resize', resize);
     resize();
 
+    const colors = [
+      '#00ff88', '#38bdf8', '#a855f7', '#f472b6', '#fb923c',
+      '#22d3ee', '#818cf8', '#f43f5e'
+    ];
+
     class Particle {
-      constructor() {
-        this.reset();
-      }
+      constructor() { this.reset(); }
       reset() {
         this.x = Math.random() * width;
         this.y = Math.random() * height;
-        this.vx = (Math.random() - 0.5) * 0.4;
-        this.vy = (Math.random() - 0.5) * 0.4;
-        this.size = Math.random() * 2 + 1;
-        // Colores: verde, azul, púrpura, rosa
-        const colors = ['#00ff88', '#1e3a8a', '#b388ff', '#ff4d94', '#ff9f43'];
+        this.vx = (Math.random() - 0.5) * 0.5;
+        this.vy = (Math.random() - 0.5) * 0.5;
+        this.size = Math.random() * 2.5 + 1;
         this.color = colors[Math.floor(Math.random() * colors.length)];
-        this.alpha = Math.random() * 0.5 + 0.1;
+        this.alpha = Math.random() * 0.6 + 0.15;
       }
       update() {
         this.x += this.vx;
@@ -309,22 +341,31 @@
 
     const mouse = { x: -1000, y: -1000 };
     window.addEventListener('mousemove', (e) => { mouse.x = e.clientX; mouse.y = e.clientY; });
+    window.addEventListener('mousedown', () => {
+      particles.forEach(p => {
+        const dx = mouse.x - p.x;
+        const dy = mouse.y - p.y;
+        const d = Math.sqrt(dx * dx + dy * dy);
+        if (d < 200) {
+          p.vx -= (dx / d) * 2;
+          p.vy -= (dy / d) * 2;
+        }
+      });
+    });
 
     function animate() {
       ctx.clearRect(0, 0, width, height);
 
-      // Dibujar líneas entre partículas cercanas
       for (let i = 0; i < particles.length; i++) {
         const p1 = particles[i];
         p1.update();
 
-        // Atracción suave al ratón
         const dx = mouse.x - p1.x;
         const dy = mouse.y - p1.y;
         const dist = Math.sqrt(dx * dx + dy * dy);
-        if (dist < 150) {
-          p1.x += dx * 0.005;
-          p1.y += dy * 0.005;
+        if (dist < 180) {
+          p1.x += dx * 0.006;
+          p1.y += dy * 0.006;
         }
 
         for (let j = i + 1; j < particles.length; j++) {
@@ -332,12 +373,12 @@
           const ddx = p1.x - p2.x;
           const ddy = p1.y - p2.y;
           const d = Math.sqrt(ddx * ddx + ddy * ddy);
-          if (d < 120) {
+          if (d < 150) {
             ctx.beginPath();
             ctx.moveTo(p1.x, p1.y);
             ctx.lineTo(p2.x, p2.y);
-            ctx.strokeStyle = `rgba(0, 255, 136, ${1 - d / 120})`;
-            ctx.lineWidth = 0.8;
+            ctx.strokeStyle = `rgba(0, 255, 136, ${1 - d / 150})`;
+            ctx.lineWidth = 1;
             ctx.stroke();
           }
         }
@@ -358,13 +399,11 @@
     initMagneticButtons();
     initTiltCards();
     initDownloads();
+    initReveal();
+    initParallax();
     initParticles();
-
-    // Inicializar botones magnéticos globales (hero, footer, etc.)
-    // Se llaman de nuevo tras render para los nuevos botones de galería
   }
 
-  // Espera a que el DOM esté listo
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', init);
   } else {
