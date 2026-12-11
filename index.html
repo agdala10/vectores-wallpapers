@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0a0a1a">
+    <title>Vectores | Galería de Wallpapers</title>
+    <meta name="description" content="Galería de wallpapers vectores pequeños con descarga. Diseño magnético, partículas y efectos 3D por agdala 2026.">
+    <link rel="preload" as="style" href="css/style.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="preload" as="script" href="js/main.js">
+    <noscript><link rel="stylesheet" href="css/style.css"></noscript>
+</head>
+<body>
+
+    <!-- Partículas de fondo (canvas) -->
+    <canvas id="particles" class="particles-canvas"></canvas>
+
+    <!-- Overlay de malla 3D sutil -->
+    <div class="mesh-overlay"></div>
+
+    <!-- Barra superior -->
+    <header class="header">
+        <div class="container nav-container">
+            <a href="#" class="logo" aria-label="Vectores inicio">
+                <span class="logo-icon">V</span>
+                <span class="logo-text">VECT<span class="logo-accent">ORES</span></span>
+            </a>
+            <nav class="nav-links" aria-label="Navegación principal">
+                <a href="#galeria" class="nav-link">Galería</a>
+                <a href="#categorias" class="nav-link">Categorías</a>
+                <a href="#descargas" class="nav-link">Descargas</a>
+            </nav>
+            <div class="nav-actions">
+                <button class="btn btn-icon magnetic-btn" id="theme-toggle" aria-label="Cambiar tema">
+                    <svg class="icon-sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+                    <svg class="icon-moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79"/></svg>
+                </button>
+                <button class="btn btn-icon magnetic-btn" id="mobile-menu-btn" aria-label="Menú móvil">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Sección hero -->
+    <section class="hero" id="inicio">
+        <div class="container hero-content">
+            <h1 class="hero-title">
+                <span class="hero-text">Galería de</span><br>
+                <span class="hero-text hero-gradient">Vectores</span>
+            </h1>
+            <p class="hero-subtitle">Wallpapers vectores pequeños, listos para descargar. Efectos magnéticos, partículas y 3D.</p>
+            <div class="hero-actions">
+                <a href="#galeria" class="btn btn-primary magnetic-btn">Ver Galería</a>
+                <a href="#descargas" class="btn btn-outline magnetic-btn">Descargas</a>
+            </div>
+        </div>
+        <div class="hero-3d-card">
+            <div class="tilt-card" id="hero-card">
+                <div class="tilt-inner">
+                    <div class="tilt-glare"></div>
+                    <img src="assets/wallpapers/izalco.jpg" alt="Vectores preview" class="tilt-img">
+                    <div class="tilt-overlay"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Galería -->
+    <section class="gallery-section" id="galeria">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Galería <span class="title-dot"></span></h2>
+                <p class="section-desc">Haz clic en cualquier wallpaper para descargarlo en tamaño completo.</p>
+            </div>
+
+            <div class="gallery-filters" id="gallery-filters">
+                <button class="filter-btn active" data-filter="all">Todos</button>
+                <button class="filter-btn" data-filter="naturaleza">Naturaleza</button>
+                <button class="filter-btn" data-filter="arquitectura">Arquitectura</button>
+                <button class="filter-btn" data-filter="nocturno">Nocturno</button>
+                <button class="filter-btn" data-filter="ciudad">Ciudad</button>
+            </div>
+
+            <div class="gallery-grid" id="gallery-grid">
+                <!-- Las tarjetas se inyectan con JavaScript -->
+            </div>
+
+            <div class="gallery-load-more" style="text-align:center; margin-top:2rem;">
+                <button class="btn btn-primary magnetic-btn" id="load-more-btn" style="display:none;">Cargar más</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Efecto 3D interactivo destacado -->
+    <section class="effect-3d-section" id="categorias">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Efectos 3D <span class="title-dot" style="background:#00ff88;"></span></h2>
+                <p class="section-desc">Mueve el cursor sobre las tarjetas para ver el efecto 3D de inclinación.</p>
+            </div>
+            <div class="tilt-showcase">
+                <div class="tilt-card showcase-card">
+                    <div class="tilt-inner">
+                        <div class="tilt-glare"></div>
+                        <img src="assets/wallpapers/catedral.jpg" alt="Catedral" class="tilt-img">
+                        <div class="tilt-overlay"></div>
+                        <div class="card-content">
+                            <span class="tag tag-green">Arquitectura</span>
+                            <h3>Catedral Santa Ana</h3>
+                            <a href="assets/wallpapers/catedral.jpg" download class="btn btn-outline magnetic-btn card-btn">Descargar</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="tilt-card showcase-card">
+                    <div class="tilt-inner">
+                        <div class="tilt-glare"></div>
+                        <img src="assets/wallpapers/izalco.jpg" alt="Izalco" class="tilt-img">
+                        <div class="tilt-overlay"></div>
+                        <div class="card-content">
+                            <span class="tag tag-green">Naturaleza</span>
+                            <h3>Volcán Izalco</h3>
+                            <a href="assets/wallpapers/izalco.jpg" download class="btn btn-outline magnetic-btn card-btn">Descargar</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="tilt-card showcase-card">
+                    <div class="tilt-inner">
+                        <div class="tilt-glare"></div>
+                        <img src="assets/wallpapers/loscobanos1.jpg" alt="Los Cobanos" class="tilt-img">
+                        <div class="tilt-overlay"></div>
+                        <div class="card-content">
+                            <span class="tag tag-green">Ciudad</span>
+                            <h3>Los Cobanos</h3>
+                            <a href="assets/wallpapers/loscobanos1.jpg" download class="btn btn-outline magnetic-btn card-btn">Descargar</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Descargas rápidas -->
+    <section class="download-section" id="descargas">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Descargas Rápidas <span class="title-dot"></span></h2>
+                <p class="section-desc">Botones magnéticos para descargar al instante.</p>
+            </div>
+            <div class="download-grid">
+                <a href="assets/wallpapers/el-tazumal.jpg" download class="download-card magnetic-btn">
+                    <div class="download-icon">⬇</div>
+                    <h3>El Tazumal</h3>
+                    <span class="download-size">659 KB · JPG</span>
+                </a>
+                <a href="assets/wallpapers/ilopango2.jpg" download class="download-card magnetic-btn">
+                    <div class="download-icon">⬇</div>
+                    <h3>Ilopango</h3>
+                    <span class="download-size">788 KB · JPG</span>
+                </a>
+                <a href="assets/wallpapers/cuatespeque1.jpg" download class="download-card magnetic-btn">
+                    <div class="download-icon">⬇</div>
+                    <h3>Cuatepeque</h3>
+                    <span class="download-size">232 KB · JPG</span>
+                </a>
+                <a href="assets/wallpapers/bosque de montecristo.jpg" download class="download-card magnetic-btn">
+                    <div class="download-icon">⬇</div>
+                    <h3>Montecristo</h3>
+                    <span class="download-size">643 KB · JPG</span>
+                </a>
+                <a href="assets/wallpapers/eltunco.jpg" download class="download-card magnetic-btn">
+                    <div class="download-icon">⬇</div>
+                    <h3>El Tunco</h3>
+                    <span class="download-size">212 KB · JPG</span>
+                </a>
+                <a href="assets/wallpapers/la biblioteca.jpg" download class="download-card magnetic-btn">
+                    <div class="download-icon">⬇</div>
+                    <h3>La Biblioteca</h3>
+                    <span class="download-size">876 KB · JPG</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container footer-content">
+            <div class="footer-brand">
+                <span class="logo-icon">V</span>
+                <span class="logo-text">VECT<span class="logo-accent">ORES</span></span>
+            </div>
+            <p class="footer-text">Galería de wallpapers vectores con efectos magnéticos, partículas y 3D.</p>
+            <div class="footer-copy">
+                <span>Powered by <strong>agdala</strong></span>
+                <span>2026</span>
+            </div>
+            <div class="footer-social">
+                <a href="#" class="social-link magnetic-btn" aria-label="GitHub">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C-4.422 18.27 2.185 17.72 2.185 17.72c3.057 0.448 6.545 0.448 6.545 0.448 4.334 0 6.731-4.392 6.731-4.392-1.292-3.222-3.222-4.318-3.222-4.318-2.67-0.182-3.656-1.342-3.656-1.342-2.989-2.046-3.03-4.63-3.03-4.63-2.473-1.68-1.737-3.86 1.737-3.86 3.026 0.236 6.115 0.955 7.322 1.367 2.044-1.044 3.84-1.56 3.84-1.56 0.997-0.362 1.677-0.896 1.677-0.896 2.107-0.636 2.862-1.425 2.862-1.425-1.958-1.343-4.775-1.688-4.775-1.688-0.898-0.608-2.19-0.91-3.537-0.91-2.131 0-3.86 1.737-3.86 1.737 1.338 0.247 2.273 0.834 2.273 0.834 1.294 1.123 1.983 1.761 1.983 1.761 3.027-0.488 5.82-1.595 5.82-1.595 0 0 0.942-0.302 0.942-0.302 1.268-0.247 1.842-0.778 1.842-0.778-0.538-1.265-1.646-2.144-2.73-2.641-0.28-0.221-0.615-0.4-0.988-0.475-0.082-0.031-0.162-0.066-0.254-0.099-2.224-0.812-4.654-1.253-7.12-1.253-2.465 0-4.896 0.44-7.12 1.253-0.092 0.033-0.172 0.068-0.254 0.099-0.373 0.075-0.708 0.254-0.988 0.475-1.084 0.497-1.992 1.376-2.73 2.641 0 0 0.574 0.531 1.842 0.778 0 0 0.942 0.302 0.942 0.302 0 0 2.793 1.107 5.82 1.595 0 0 0.689 0.638 1.983 1.761 0 0 0.935 0.587 2.273 0.834 0 0 1.73-1.737 3.86-1.737 1.347 0 2.639 0.272 3.537 0.91 0 0 1.817 0.345 4.775 1.688 0 0 0.795 0.79 2.862 1.425 0 0 0.68 0.534 1.677 0.896 0 0 0.996 0.516 3.84 1.56 1.207-0.412 4.296-1.131 7.322-1.367 3.506 0 4.21 2.18 1.737 3.86 0 0 0.359 2.452-3.03 4.63 0 0-0.986 1.16-3.656 1.342 0 0 1.061 1.096 1.061 1.096 2.828 1.292 5.248 0 5.248 0 0-1.137-1.152-2.117-1.152-3.425 0 0 0.221 0.477 0.221 0.887 0 0.319 0.222 0.694 0.82 0.577 4.767-1.585 8.205-6.083 8.205-11.385 0-6.627-5.373-12-12-12z"/></svg>
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Notificación toast -->
+    <div class="toast" id="toast">
+        <span id="toast-msg">Wallpaper descargado</span>
+    </div>
+
+    <script src="js/main.js"></script>
+</body>
+</html>
